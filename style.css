@@ -1,0 +1,154 @@
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0a0f;
+  --surface:#12121a;
+  --surface2:#1a1a26;
+  --accent:#00d4ff;
+  --accent2:#7b2fff;
+  --goal:#ff6b35;
+  --text:#e0e8ff;
+  --muted:#4a5568;
+  --border:rgba(0,212,255,0.18);
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);display:flex;flex-direction:column;}
+
+/* ── top bar ── */
+#ui-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 18px;background:var(--surface);
+  border-bottom:1px solid var(--border);flex-shrink:0;
+  gap:10px;flex-wrap:wrap;z-index:20;
+}
+.logo{
+  font-size:1rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  white-space:nowrap;
+}
+.stats{display:flex;gap:16px;align-items:center;font-size:0.75rem;color:var(--muted);}
+.stat-val{color:var(--text);font-weight:600;font-size:0.85rem;margin-left:4px;}
+.controls{display:flex;gap:8px;align-items:center;}
+
+/* mode picker shown only before game starts */
+#mode-pick{display:flex;gap:6px;}
+#mode-pick button{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--muted);border-radius:8px;padding:6px 14px;
+  font-size:0.78rem;cursor:pointer;transition:all 0.15s;font-weight:500;
+}
+#mode-pick button.active{
+  background:rgba(0,212,255,0.15);border-color:var(--accent);color:var(--accent);
+}
+#mode-pick.locked{pointer-events:none;opacity:0.35;}
+
+button.ctrl-btn{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;padding:6px 14px;
+  font-size:0.78rem;cursor:pointer;transition:all 0.15s;font-weight:500;
+}
+button.ctrl-btn:hover{background:rgba(0,212,255,0.1);border-color:var(--accent);}
+
+.size-wrap{
+  display:flex;align-items:center;gap:8px;font-size:0.75rem;color:var(--muted);
+}
+#size-slider{
+  width:90px;height:4px;accent-color:var(--accent);cursor:pointer;
+}
+#size-num{
+  width:44px;background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);border-radius:6px;padding:4px 6px;
+  font-size:0.75rem;text-align:center;
+  -moz-appearance:textfield;
+}
+#size-num::-webkit-outer-spin-button,
+#size-num::-webkit-inner-spin-button{-webkit-appearance:none;}
+
+/* ── game area ── */
+#game-wrap{
+  flex:1;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg);
+}
+canvas{display:block;position:absolute;top:0;left:0;}
+#canvas2d{display:none;image-rendering:pixelated;image-rendering:crisp-edges;}
+#canvas3d{display:none;}
+#minimap{
+  position:absolute;top:10px;right:10px;
+  border:1px solid var(--border);border-radius:6px;
+  background:rgba(10,10,15,0.85);display:none;z-index:5;
+}
+
+/* ── crosshair ── */
+#crosshair{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:18px;height:18px;pointer-events:none;display:none;z-index:5;
+}
+#crosshair::before,#crosshair::after{
+  content:'';position:absolute;background:rgba(255,255,255,0.6);
+}
+#crosshair::before{width:2px;height:100%;left:50%;transform:translateX(-50%);}
+#crosshair::after{width:100%;height:2px;top:50%;transform:translateY(-50%);}
+
+/* ── overlays ── */
+.overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:rgba(8,8,14,0.93);z-index:10;
+}
+.overlay h1{
+  font-size:2.4rem;font-weight:800;letter-spacing:4px;margin-bottom:10px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.overlay p{color:var(--muted);font-size:0.85rem;margin-bottom:30px;text-align:center;line-height:1.7;padding:0 24px;}
+.overlay .big-btn{
+  padding:13px 40px;font-size:1rem;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none;color:#fff;font-weight:700;letter-spacing:1px;cursor:pointer;
+  box-shadow:0 0 32px rgba(0,212,255,0.25);transition:transform 0.15s;
+}
+.overlay .big-btn:hover{transform:scale(1.03);}
+#win-overlay h1{
+  background:linear-gradient(90deg,var(--goal),#ffaa00);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+#win-overlay .big-btn{
+  background:linear-gradient(135deg,var(--goal),#ffaa00);
+  box-shadow:0 0 32px rgba(255,107,53,0.25);
+}
+
+/* ── d-pad ── */
+#dpad{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:15;user-select:none;touch-action:none;
+}
+.dpad-grid{
+  display:grid;
+  grid-template-columns:repeat(3,58px);
+  grid-template-rows:repeat(3,58px);
+  gap:5px;
+}
+.dpad-btn{
+  width:58px;height:58px;border-radius:12px;
+  background:rgba(0,212,255,0.1);
+  border:1.5px solid rgba(0,212,255,0.3);
+  color:var(--accent);font-size:1.4rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background 0.08s,transform 0.08s;
+  touch-action:manipulation;
+  /* make sure it doesn't shrink */
+  flex-shrink:0;
+}
+.dpad-btn:active,.dpad-btn.pressed{
+  background:rgba(0,212,255,0.28);
+  transform:scale(0.93);
+}
+.dpad-empty{background:transparent !important;border:none !important;pointer-events:none;}
+
+/* hide dpad on mouse devices, show on touch */
+@media (hover:hover) and (pointer:fine){
+  #dpad{display:none !important;}
+}

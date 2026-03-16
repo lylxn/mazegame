@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<title>Escape the Maze</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="ui-bar">
+  <span class="logo">Maze Escape</span>
+
+  <div class="stats">
+    <span>Time<span class="stat-val" id="timer">0:00</span></span>
+    <span>Steps<span class="stat-val" id="steps">0</span></span>
+    <span class="size-wrap">
+      Size
+      <input type="range" id="size-slider" min="11" max="71" step="2" value="51"
+             oninput="sizeSliderInput(this.value)"/>
+      <input type="number" id="size-num" min="11" max="71" step="2" value="51"
+             oninput="sizeNumInput(this.value)"/>
+    </span>
+  </div>
+
+  <div class="controls">
+    <div id="mode-pick">
+      <button id="btn2d" class="active" onclick="selectMode('2d')">2D</button>
+      <button id="btn3d"               onclick="selectMode('3d')">3D</button>
+    </div>
+    <button class="ctrl-btn" onclick="goHome()">⌂ Home</button>
+    <button class="ctrl-btn" onclick="newGame()">New Maze</button>
+  </div>
+</div>
+
+<div id="game-wrap">
+  <canvas id="canvas2d"></canvas>
+  <canvas id="canvas3d"></canvas>
+  <canvas id="minimap"></canvas>
+  <div id="crosshair"></div>
+
+  <!-- start screen -->
+  <div id="overlay" class="overlay">
+    <h1>MAZE ESCAPE</h1>
+    <p>
+      Pick a mode above, then hit Start.<br>
+      Once you begin you cannot switch modes.<br><br>
+      <strong style="color:#e0e8ff">2D</strong> — top-down · WASD / arrows / D-pad<br>
+      <strong style="color:#e0e8ff">3D</strong> — first person · WASD/arrows to move &amp; turn · swipe to look
+    </p>
+    <button class="big-btn" onclick="startGame()">Start Game</button>
+  </div>
+
+  <!-- win screen -->
+  <div id="win-overlay" class="overlay" style="display:none">
+    <h1>ESCAPED!</h1>
+    <p id="win-msg"></p>
+    <button class="big-btn" onclick="newGame()">Play Again</button>
+  </div>
+
+  <!-- d-pad (CSS hides on mouse devices) -->
+  <div id="dpad">
+    <div class="dpad-grid">
+      <div class="dpad-empty"></div>
+      <div class="dpad-btn" id="dp-up"
+           ontouchstart="dpadDown('up')"   ontouchend="dpadUp('up')"
+           onmousedown="dpadDown('up')"    onmouseup="dpadUp('up')" onmouseleave="dpadUp('up')">▲</div>
+      <div class="dpad-empty"></div>
+      <div class="dpad-btn" id="dp-left"
+           ontouchstart="dpadDown('left')" ontouchend="dpadUp('left')"
+           onmousedown="dpadDown('left')"  onmouseup="dpadUp('left')" onmouseleave="dpadUp('left')">◀</div>
+      <div class="dpad-empty"></div>
+      <div class="dpad-btn" id="dp-right"
+           ontouchstart="dpadDown('right')" ontouchend="dpadUp('right')"
+           onmousedown="dpadDown('right')"  onmouseup="dpadUp('right')" onmouseleave="dpadUp('right')">▶</div>
+      <div class="dpad-empty"></div>
+      <div class="dpad-btn" id="dp-down"
+           ontouchstart="dpadDown('down')" ontouchend="dpadUp('down')"
+           onmousedown="dpadDown('down')"  onmouseup="dpadUp('down')" onmouseleave="dpadUp('down')">▼</div>
+      <div class="dpad-empty"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
